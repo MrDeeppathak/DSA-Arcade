@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALGORYTH | Master DSA. Level Up. Conquer Code.</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "secondary-container": "#571bc1","on-tertiary-container": "#5c5f7d","secondary": "#d0bcff",
+          "on-secondary-fixed": "#23005c","on-secondary": "#3c0091","surface-container-highest": "#2e3637",
+          "surface-variant": "#2e3637","on-tertiary-fixed": "#161a33","on-error-container": "#ffdad6",
+          "error-container": "#93000a","inverse-on-surface": "#2a3232","on-secondary-fixed-variant": "#5516be",
+          "on-tertiary": "#2b2f49","outline": "#849495","on-primary-container": "#006c71",
+          "primary-container": "#00f5ff","on-background": "#dce4e4","surface-bright": "#323b3b",
+          "surface": "#0d1515","surface-dim": "#0d1515","on-surface": "#dce4e4","on-error": "#690005",
+          "primary-fixed-dim": "#00dce5","surface-container-lowest": "#081010","secondary-fixed": "#e9ddff",
+          "error": "#ffb4ab","inverse-primary": "#00696e","on-surface-variant": "#b9caca",
+          "secondary-fixed-dim": "#d0bcff","surface-container-low": "#151d1d","on-secondary-container": "#c4abff",
+          "primary": "#e9feff","primary-fixed": "#63f7ff","surface-container": "#192121",
+          "surface-container-high": "#232b2c","tertiary-container": "#d9dbfe","outline-variant": "#3a494a",
+          "tertiary-fixed-dim": "#c1c4e6","surface-tint": "#00dce5","background": "#0d1515",
+          "on-primary": "#003739","tertiary": "#fcf9ff","tertiary-fixed": "#dee0ff",
+          "on-tertiary-fixed-variant": "#414561","inverse-surface": "#dce4e4","on-primary-fixed": "#002021",
+          "on-primary-fixed-variant": "#004f53"
+        },
+        fontFamily: {
+          "body-lg": ["Inter"],"h2": ["Space Grotesk"],"body-md": ["Inter"],"h1": ["Space Grotesk"],
+          "label-caps": ["Space Grotesk"],"code": ["Inter"],"h3": ["Space Grotesk"]
+        },
+        fontSize: {
+          "body-lg": ["18px",{"lineHeight":"1.6","fontWeight":"400"}],
+          "h2": ["48px",{"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"600"}],
+          "body-md": ["16px",{"lineHeight":"1.6","fontWeight":"400"}],
+          "h1": ["80px",{"lineHeight":"1.1","letterSpacing":"-0.03em","fontWeight":"700"}],
+          "label-caps": ["14px",{"lineHeight":"1.0","letterSpacing":"0.15em","fontWeight":"700"}],
+          "code": ["14px",{"lineHeight":"1.5","fontWeight":"500"}],
+          "h3": ["32px",{"lineHeight":"1.3","letterSpacing":"0.01em","fontWeight":"600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+/* ── LANDING SPECIFIC ── */
+.glass-panel { background: rgba(25,33,33,0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0,245,255,0.1); }
+.neon-glow-primary { box-shadow: 0 0 20px rgba(0,245,255,0.4); }
+.neon-glow-primary:hover { box-shadow: 0 0 30px rgba(0,245,255,0.6); }
+.bg-grid-pattern { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(0,245,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,245,255,0.05) 1px, transparent 1px); }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+
+/* ── GLOBAL ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #060810; overflow-x: hidden; }
+body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events:none; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px); }
+
+/* ── VISUALIZER CSS VARS ── */
+:root {
+  --bg: #060810; --bg2: #0b0f1a; --bg3: #0f1525; --panel: #111827; --panel2: #1a2235;
+  --cyan: #00e5ff; --magenta: #ff2e88; --green: #3dffb3; --amber: #ffb454; --red: #ff4455; --purple: #b06dff;
+  --text: #e0eaf8; --text2: #7a9bc0; --text3: #3d5a7a;
+  --border: rgba(0,229,255,0.15); --border2: rgba(0,229,255,0.35);
+  --glow-cyan: 0 0 12px rgba(0,229,255,0.5); --glow-magenta: 0 0 12px rgba(255,46,136,0.5); --glow-green: 0 0 12px rgba(61,255,179,0.5);
+  --mono: 'Share Tech Mono', monospace; --display: 'Orbitron', monospace; --body: 'Rajdhani', sans-serif;
+}
+
+/* ── APP SECTION ── */
+#app-section { height: 100vh; display: flex; flex-direction: column; overflow: hidden; color: var(--text); font-family: var(--body); background: var(--bg); }
+
+/* ── HEADER ── */
+.header { background: var(--bg2); border-bottom: 1px solid var(--border2); padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 64px; flex-shrink: 0; z-index: 100; }
+.logo { font-family: var(--display); font-size: 1.3rem; font-weight: 900; color: var(--cyan); letter-spacing: 0.15em; text-shadow: var(--glow-cyan); white-space: nowrap; }
+.logo span { color: var(--magenta); }
+.header-tag { font-family: var(--mono); font-size: 0.65rem; color: var(--text3); letter-spacing: 0.08em; border: 1px solid var(--border); padding: 2px 8px; border-radius: 3px; }
+.nav-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pill { font-family: var(--mono); font-size: 0.68rem; padding: 5px 14px; border-radius: 3px; border: 1px solid var(--border); color: var(--text2); cursor: pointer; background: transparent; transition: all 0.18s; letter-spacing: 0.05em; text-transform: uppercase; }
+.pill:hover, .pill.active { color: var(--cyan); border-color: var(--cyan); background: rgba(0,229,255,0.08); box-shadow: var(--glow-cyan); }
+.pill.active { color: var(--bg); background: var(--cyan); box-shadow: var(--glow-cyan); }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+.back-btn { font-family: var(--mono); font-size: 0.68rem; padding: 5px 14px; border-radius: 3px; border: 1px solid var(--border); color: var(--text2); cursor: pointer; background: transparent; transition: all 0.18s; letter-spacing: 0.05em; text-transform: uppercase; }
+.back-btn:hover { color: var(--magenta); border-color: var(--magenta); background: rgba(255,46,136,0.08); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: var(--glow-green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.status-text { font-family: var(--mono); font-size: 0.65rem; color: var(--green); }
+
+/* ── LAYOUT ── */
+.app { display: grid; grid-template-columns: 260px 1fr; flex: 1; overflow: hidden; }
+
+/* ── SIDEBAR ── */
+.sidebar { background: var(--bg2); border-right: 1px solid var(--border); overflow-y: auto; padding: 1.5rem 0; }
+.sidebar-section { margin-bottom: 0.5rem; }
+.sidebar-label { font-family: var(--mono); font-size: 0.6rem; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.5rem 1.2rem 0.4rem; display: flex; align-items: center; gap: 8px; }
+.sidebar-label::after { content:''; flex:1; height:1px; background: var(--border); }
+.algo-btn { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 8px 1.2rem 8px 1.4rem; font-family: var(--body); font-size: 0.88rem; color: var(--text2); display: flex; align-items: center; gap: 10px; transition: all 0.15s; border-left: 2px solid transparent; font-weight: 400; }
+.algo-btn:hover { color: var(--cyan); background: rgba(0,229,255,0.05); border-left-color: rgba(0,229,255,0.4); }
+.algo-btn.active { color: var(--cyan); background: rgba(0,229,255,0.08); border-left-color: var(--cyan); font-weight: 600; }
+.algo-btn .complexity { margin-left: auto; font-family: var(--mono); font-size: 0.62rem; color: var(--text3); }
+.algo-btn.active .complexity { color: var(--cyan); }
+.algo-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── ALGO HEADER BAR ── */
+.algo-header { background: var(--bg3); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.algo-title { font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; }
+.badge { font-family: var(--mono); font-size: 0.65rem; padding: 3px 10px; border-radius: 3px; border: 1px solid; letter-spacing: 0.04em; }
+.badge-green { color: var(--green); border-color: var(--green); background: rgba(61,255,179,0.08); }
+.badge-amber { color: var(--amber); border-color: var(--amber); background: rgba(255,180,84,0.08); }
+.badge-red { color: var(--red); border-color: var(--red); background: rgba(255,68,85,0.08); }
+.badge-purple { color: var(--purple); border-color: var(--purple); background: rgba(176,109,255,0.08); }
+.algo-meta { margin-left: auto; display: flex; gap: 1.5rem; }
+.meta-item { display: flex; flex-direction: column; align-items: flex-end; }
+.meta-label { font-family: var(--mono); font-size: 0.58rem; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; }
+.meta-val { font-family: var(--mono); font-size: 0.82rem; color: var(--text); }
+
+/* ── CANVAS AREA ── */
+.canvas-area { flex: 1; background: var(--bg); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 280px; }
+canvas { display: block; }
+.canvas-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px); background-size: 40px 40px; }
+.corner-tag { position: absolute; font-family: var(--mono); font-size: 0.6rem; color: var(--text3); letter-spacing: 0.08em; }
+.corner-tag.tl { top: 10px; left: 10px; }
+.corner-tag.tr { top: 10px; right: 10px; }
+.corner-tag.bl { bottom: 10px; left: 10px; }
+.corner-tag.br { bottom: 10px; right: 10px; }
+
+/* ── CONTROLS BAR ── */
+.controls-bar { background: var(--bg2); border-top: 1px solid var(--border); padding: 0.9rem 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ctrl-btn { font-family: var(--mono); font-size: 0.72rem; padding: 7px 18px; border-radius: 3px; border: 1px solid var(--border2); background: transparent; color: var(--cyan); cursor: pointer; letter-spacing: 0.06em; transition: all 0.15s; text-transform: uppercase; }
+.ctrl-btn:hover { background: rgba(0,229,255,0.1); box-shadow: var(--glow-cyan); }
+.ctrl-btn.primary { background: rgba(0,229,255,0.12); border-color: var(--cyan); }
+.ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.ctrl-btn.danger { color: var(--magenta); border-color: var(--magenta); }
+.ctrl-btn.danger:hover { background: rgba(255,46,136,0.1); }
+.speed-wrap { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.speed-label { font-family: var(--mono); font-size: 0.62rem; color: var(--text3); letter-spacing: 0.08em; }
+input[type=range] { accent-color: var(--cyan); cursor: pointer; width: 100px; }
+.size-wrap { display: flex; align-items: center; gap: 8px; }
+.step-info { font-family: var(--mono); font-size: 0.7rem; color: var(--text2); min-width: 120px; }
+
+/* ── BOTTOM PANELS ── */
+.bottom-panels { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); background: var(--bg2); max-height: 200px; }
+.panel { padding: 1rem 1.2rem; overflow-y: auto; }
+.panel + .panel { border-left: 1px solid var(--border); }
+.panel-title { font-family: var(--mono); font-size: 0.62rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 6px; }
+.panel-title::before { content:'›'; color: var(--cyan); }
+.log-line { font-family: var(--mono); font-size: 0.7rem; color: var(--text2); padding: 2px 0; border-bottom: 1px solid var(--border); }
+.log-line.highlight { color: var(--cyan); }
+.log-line.swap { color: var(--magenta); }
+.log-line.done { color: var(--green); }
+.legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.68rem; color: var(--text2); }
+.legend-swatch { width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── SPLASH ── */
+.splash { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 3rem 2rem; gap: 2rem; }
+.splash-title { font-family: var(--display); font-size: 2.8rem; font-weight: 900; color: var(--cyan); text-shadow: var(--glow-cyan); letter-spacing: 0.12em; text-align: center; }
+.splash-title span { color: var(--magenta); }
+.splash-sub { font-family: var(--body); font-size: 1.1rem; color: var(--text2); text-align: center; max-width: 480px; font-weight: 300; letter-spacing: 0.02em; }
+.splash-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; width: 100%; max-width: 700px; }
+.splash-card { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1.2rem; cursor: pointer; transition: all 0.2s; }
+.splash-card:hover { border-color: var(--cyan); background: rgba(0,229,255,0.05); transform: translateY(-2px); }
+.splash-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.splash-card-title { font-family: var(--display); font-size: 0.75rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.splash-card-desc { font-size: 0.78rem; color: var(--text2); font-weight: 300; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+<!-- ── LANDING BG EFFECTS ── -->
+<div id="landing-bg">
+  <div class="fixed inset-0 pointer-events-none bg-grid-pattern" style="z-index:-1;"></div>
+  <div class="fixed top-0 left-1/4 w-[800px] h-[800px] rounded-full pointer-events-none mix-blend-screen" style="z-index:-1;background:#00f5ff;filter:blur(150px);opacity:0.08;"></div>
+  <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] rounded-full pointer-events-none mix-blend-screen" style="z-index:-1;background:#571bc1;filter:blur(150px);opacity:0.08;"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- LANDING PAGE                                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="landing-section" style="font-family:'Inter',sans-serif; color:#dce4e4;">
+
+  <header class="fixed top-0 w-full backdrop-blur-xl z-50" style="background:rgba(6,8,16,0.85); border-bottom:1px solid rgba(0,229,255,0.15); box-shadow:0 4px 30px rgba(0,0,0,0.5);">
+    <nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:900; font-style:italic; letter-spacing:-0.04em; color:#00e5ff; text-shadow:0 0 8px rgba(0,245,255,0.8);">ALGORYTH</div>
+      <div class="hidden md:flex gap-8" style="font-family:'Space Grotesk',sans-serif;">
+        <a style="color:#00e5ff; border-bottom:2px solid #00e5ff; padding-bottom:4px;" href="#">Home</a>
+        <a class="hover:text-white transition-colors duration-300" style="color:#94a3b8;" href="#">Levels</a>
+        <a class="hover:text-white transition-colors duration-300" style="color:#94a3b8;" href="#">About</a>
+        <a class="hover:text-white transition-colors duration-300" style="color:#94a3b8;" href="#">Leaderboard</a>
+      </div>
+      <div class="flex items-center gap-4" style="font-family:'Space Grotesk',sans-serif;">
+        <a class="hidden sm:block px-4 py-2 rounded-lg transition-all duration-300 hover:text-[#00e5ff]" style="color:#00e5ff; border:1px solid rgba(0,229,255,0.3);" href="#">Login</a>
+        <button onclick="launchApp()" class="px-6 py-2 rounded-lg font-bold transition-all duration-300 hover:bg-[#22d3ee]" style="background:#00e5ff; color:#003739; box-shadow:0 0 15px rgba(0,229,255,0.4);">Sign Up</button>
+      </div>
+    </nav>
+    <div style="height:1px; background:#00dce5; opacity:0.4;"></div>
+  </header>
+
+  <main class="pt-[100px]">
+
+    <!-- HERO -->
+    <section class="py-[120px] px-6 max-w-[1280px] mx-auto relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 z-10">
+          <h1 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(48px,6vw,80px); line-height:1.1; letter-spacing:-0.03em; font-weight:700; color:#00dce5; text-shadow:0 0 15px rgba(0,245,255,0.3);">
+            Master DSA.<br>
+            <span style="color:#fcf9ff;">Level Up.</span><br>
+            Conquer Code.
+          </h1>
+          <p style="font-size:18px; line-height:1.6; color:#b9caca; max-width:36rem;">
+            Abandon boring textbooks. Dive into an immersive, gamified ecosystem where data structures and algorithms become tactical weapons. Learn through high-fidelity visualization and competitive coding arenas.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-4">
+            <button onclick="launchApp()" class="neon-glow-primary transition-all duration-300 hover:-translate-y-1" style="font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:0.15em; font-weight:700; background:#00f5ff; color:#006c71; padding:16px 32px; border-radius:8px; border:none; cursor:pointer;">
+              START GAME
+            </button>
+            <button onclick="launchApp()" class="flex items-center gap-2 transition-all duration-300 hover:-translate-y-1" style="font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:0.15em; font-weight:700; background:transparent; border:1px solid #849495; color:#dce4e4; padding:16px 32px; border-radius:8px; cursor:pointer;" onmouseover="this.style.borderColor='#00f5ff';this.style.color='#00f5ff';" onmouseout="this.style.borderColor='#849495';this.style.color='#dce4e4';">
+              <span class="material-symbols-outlined" style="font-size:20px;">play_circle</span>
+              Watch Demo
+            </button>
+          </div>
+        </div>
+        <div class="relative h-[480px] hidden lg:block">
+          <div class="absolute inset-0 glass-panel rounded-2xl overflow-hidden" style="border-color:rgba(58,73,74,0.8); transform:perspective(1000px) rotateY(-8deg) rotateX(4deg);">
+            <img alt="Cyberpunk DSA visualization" class="w-full h-full object-cover mix-blend-luminosity" style="opacity:0.6;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDebF5MD16E_qUvLcMS2EmRibUjqCX-9ivSTl5PK3SMNgbNcBZzM262JB_lQFK2_AzHRB68nwOvaeSM3_dRX5txrXmymlP9iW9z74cV0CqVjlOfoExfEwgTDJji-J05sId6tMzpbYf7IlHdtLwIyjCukNiQwg5PGGiCMYREx4bBi4uNTqZ-gmMZnctmTNf3mNzk_TU9WNqMIv3DF2As0f8VOwgGN_jRlA5oI-FaTo5mpo7BjGzpkAV_z0SfkOFVy_0TTsto69E1b4w" onerror="this.style.display='none'">
+            <div class="absolute inset-0" style="background:linear-gradient(to top right, #060810, transparent, rgba(0,245,255,0.15));"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div style="font-family:'Orbitron',monospace; text-align:center; padding:2rem;">
+                <div style="font-size:1.8rem; font-weight:900; color:rgba(0,229,255,0.35); letter-spacing:0.1em;">DSA</div>
+                <div style="font-size:1rem; color:rgba(0,229,255,0.25); letter-spacing:0.12em; margin-top:0.5rem;">VISUALIZER</div>
+                <div style="font-size:0.6rem; color:rgba(0,229,255,0.15); letter-spacing:0.08em; margin-top:1.5rem;">30+ INTERACTIVE ALGORITHMS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ALGORYTH -->
+    <section class="py-[120px] px-6 max-w-[1280px] mx-auto">
+      <div class="text-center mb-16">
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:48px; line-height:1.2; letter-spacing:-0.02em; font-weight:600; color:#dce4e4; margin-bottom:1rem;">Why Algoryth?</h2>
+        <div style="height:4px; width:96px; background:#00f5ff; margin:0 auto; border-radius:9999px; box-shadow:0 0 10px rgba(0,245,255,0.5);"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div onclick="launchApp()" class="glass-panel p-8 rounded-xl transition-transform duration-300 hover:-translate-y-2 cursor-pointer group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-6 transition-colors duration-300" style="background:#232b2c; border:1px solid #3a494a;">
+            <span class="material-symbols-outlined text-2xl" style="color:#00f5ff; font-variation-settings:'FILL' 1;">visibility</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#dce4e4; margin-bottom:0.75rem;">Visual Learning</h3>
+          <p style="font-size:16px; color:#b9caca; line-height:1.6;">See algorithms execute step-by-step. Complex logic becomes intuitive through dynamic, interactive animations.</p>
+        </div>
+        <div class="glass-panel p-8 rounded-xl transition-transform duration-300 hover:-translate-y-2 group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-6" style="background:#232b2c; border:1px solid #3a494a;">
+            <span class="material-symbols-outlined text-2xl" style="color:#d0bcff; font-variation-settings:'FILL' 1;">sports_esports</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#dce4e4; margin-bottom:0.75rem;">Gamified Progression</h3>
+          <p style="font-size:16px; color:#b9caca; line-height:1.6;">Earn XP, unlock achievements, and level up your developer profile as you conquer increasingly difficult concepts.</p>
+        </div>
+        <div onclick="launchApp()" class="glass-panel p-8 rounded-xl transition-transform duration-300 hover:-translate-y-2 cursor-pointer group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-6" style="background:#232b2c; border:1px solid #3a494a;">
+            <span class="material-symbols-outlined text-2xl" style="color:#00f5ff; font-variation-settings:'FILL' 1;">code</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#dce4e4; margin-bottom:0.75rem;">Hands-On Coding</h3>
+          <p style="font-size:16px; color:#b9caca; line-height:1.6;">Implement solutions in an integrated, high-performance editor immediately after learning the theory.</p>
+        </div>
+        <div class="glass-panel p-8 rounded-xl transition-transform duration-300 hover:-translate-y-2 group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-6" style="background:#232b2c; border:1px solid #3a494a;">
+            <span class="material-symbols-outlined text-2xl" style="color:#d0bcff; font-variation-settings:'FILL' 1;">military_tech</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#dce4e4; margin-bottom:0.75rem;">Compete &amp; Grow</h3>
+          <p style="font-size:16px; color:#b9caca; line-height:1.6;">Battle against peers in timed arenas. Analyze post-match statistics to identify weaknesses and refine strategies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL TREE -->
+    <section class="py-[120px] px-6 max-w-[1280px] mx-auto">
+      <div class="text-center mb-16">
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:48px; line-height:1.2; letter-spacing:-0.02em; font-weight:600; color:#dce4e4; margin-bottom:1rem;">The Skill Tree</h2>
+        <div style="height:4px; width:96px; background:#00f5ff; margin:0 auto; border-radius:9999px; box-shadow:0 0 10px rgba(0,245,255,0.5);"></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+        <div onclick="launchApp('bubble')" class="skill-chip">Arrays &amp; Sorting</div>
+        <div onclick="launchApp('linkedlist')" class="skill-chip">Linked Lists</div>
+        <div onclick="launchApp('bst_ins')" class="skill-chip">Trees</div>
+        <div onclick="launchApp('bfs')" class="skill-chip">Graphs</div>
+        <div onclick="launchApp('merge')" class="skill-chip">Merge Sort</div>
+        <div onclick="launchApp('binary')" class="skill-chip">Binary Search</div>
+        <div onclick="launchApp('dijkstra')" class="skill-chip">Dijkstra's</div>
+        <div onclick="launchApp('stack')" class="skill-chip">Stack &amp; Queue</div>
+        <div onclick="launchApp('heap')" class="skill-chip">Heap Sort</div>
+        <div onclick="launchApp('quick')" class="skill-chip">Quick Sort</div>
+        <div onclick="launchApp('dfs')" class="skill-chip">DFS</div>
+        <div onclick="launchApp('jump')" class="skill-chip">Jump Search</div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="py-[120px] px-6 max-w-[1280px] mx-auto">
+      <div class="glass-panel rounded-2xl text-center relative overflow-hidden" style="padding:5rem 3rem; border-color:rgba(0,245,255,0.2);">
+        <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(0,245,255,0.08), transparent, rgba(87,27,193,0.08));"></div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(36px,4.5vw,56px); line-height:1.2; font-weight:700; color:#dce4e4; margin-bottom:2rem; position:relative; z-index:1;">Ready to Begin Your Quest?</h2>
+        <button onclick="launchApp()" class="neon-glow-primary transition-all duration-300 hover:-translate-y-1" style="font-family:'Space Grotesk',sans-serif; font-size:14px; letter-spacing:0.15em; font-weight:700; background:#00f5ff; color:#006c71; padding:20px 40px; border-radius:8px; border:none; cursor:pointer; position:relative; z-index:1;">
+          START GAME — IT'S FREE
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 mt-12" style="border-top:1px solid rgba(0,229,255,0.12); background:#060810;">
+    <div style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; font-weight:700; color:#dce4e4;">ALGORYTH</div>
+    <div class="flex gap-6" style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#64748b;">
+      <a class="hover:text-[#00e5ff] transition-colors" href="#">Terms</a>
+      <a class="hover:text-[#00e5ff] transition-colors" href="#">Privacy</a>
+      <a class="hover:text-[#00e5ff] transition-colors" href="#">Support</a>
+      <a class="hover:text-[#00e5ff] transition-colors" href="#">Discord</a>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#00dce5;">© 2025 ALGORYTH. ENCRYPTED ACCESS ONLY.</div>
+  </footer>
+</div>
+
+<style>
+.skill-chip {
+  padding: 12px 24px; border-radius: 9999px; font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: all 0.3s; font-family: 'Inter', sans-serif; color: #dce4e4;
+  border: 1px solid #3a494a; background: #081010;
+}
+.skill-chip:hover { border-color: #00f5ff; background: rgba(0,245,255,0.08); color: #00f5ff; transform: translateY(-2px); }
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- VISUALIZER APP                                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="app-section" style="display:none;">
+
+  <header class="header">
+    <div class="logo">ALGO<span>RYTH</span>://</div>
+    <div class="header-tag">DSA_VISUALIZER_v2.6</div>
+    <nav class="nav-pills">
+      <button class="pill active" onclick="filterCategory('all')">ALL</button>
+      <button class="pill" onclick="filterCategory('sorting')">SORTING</button>
+      <button class="pill" onclick="filterCategory('search')">SEARCH</button>
+      <button class="pill" onclick="filterCategory('graph')">GRAPH</button>
+      <button class="pill" onclick="filterCategory('tree')">TREE</button>
+      <button class="pill" onclick="filterCategory('ds')">DATA STRUCT</button>
+    </nav>
+    <div class="header-right">
+      <button class="back-btn" onclick="backToHome()">← HOME</button>
+      <div class="status-dot"></div>
+      <div class="status-text">NET_ONLINE</div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main-panel">
+      <div class="splash" id="splash">
+        <div class="splash-title">VISUALIZE<br><span>THE NET</span></div>
+        <div class="splash-sub">30+ interactive DSA algorithms rendered in cyberpunk style. Select any algorithm from the sidebar to begin.</div>
+        <div class="splash-cards">
+          <div class="splash-card" onclick="loadAlgo('bubble')">
+            <div class="splash-card-icon">⚡</div>
+            <div class="splash-card-title">BUBBLE SORT</div>
+            <div class="splash-card-desc">Watch adjacent elements swap in neon</div>
+          </div>
+          <div class="splash-card" onclick="loadAlgo('binary')">
+            <div class="splash-card-icon">🔍</div>
+            <div class="splash-card-title">BINARY SEARCH</div>
+            <div class="splash-card-desc">Divide the search space in half each step</div>
+          </div>
+          <div class="splash-card" onclick="loadAlgo('bfs')">
+            <div class="splash-card-icon">🌐</div>
+            <div class="splash-card-title">BFS GRAPH</div>
+            <div class="splash-card-desc">Ripple outward through the nodes</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="algo-view" class="hidden" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+        <div class="algo-header">
+          <div class="algo-title" id="algo-title">BUBBLE SORT</div>
+          <span class="badge badge-amber" id="badge-diff">BEGINNER</span>
+          <span class="badge badge-green" id="badge-time">O(n²)</span>
+          <span class="badge badge-purple" id="badge-space">O(1) SPACE</span>
+          <div class="algo-meta">
+            <div class="meta-item"><div class="meta-label">COMPARISONS</div><div class="meta-val" id="stat-cmp">0</div></div>
+            <div class="meta-item"><div class="meta-label">SWAPS</div><div class="meta-val" id="stat-swap">0</div></div>
+            <div class="meta-item"><div class="meta-label">STEP</div><div class="meta-val" id="stat-step">0 / 0</div></div>
+          </div>
+        </div>
+
+        <div class="canvas-area" id="canvas-area">
+          <div class="canvas-grid"></div>
+          <canvas id="viz-canvas"></canvas>
+          <div class="corner-tag tl" id="corner-tl">DATAZONE://GRID-1</div>
+          <div class="corner-tag tr" id="corner-tr">CIPHER_MODE: ACTIVE</div>
+          <div class="corner-tag bl" id="corner-bl">ALG_STATUS: READY</div>
+          <div class="corner-tag br" id="corner-br">FPS: 60</div>
+        </div>
+
+        <div class="controls-bar">
+          <button class="ctrl-btn primary" id="btn-play" onclick="playPause()">▶ PLAY</button>
+          <button class="ctrl-btn" id="btn-step" onclick="stepOnce()">⟩ STEP</button>
+          <button class="ctrl-btn" onclick="restartAlgo()">↺ RESET</button>
+          <button class="ctrl-btn danger" onclick="randomize()">⚄ RANDOMIZE</button>
+          <div class="step-info" id="step-info">Ready to execute...</div>
+          <div class="size-wrap">
+            <span class="speed-label">SIZE</span>
+            <input type="range" min="5" max="60" value="20" id="size-slider" onchange="changeSize(this.value)">
+            <span class="speed-label" id="size-val">20</span>
+          </div>
+          <div class="speed-wrap">
+            <span class="speed-label">SPEED</span>
+            <input type="range" min="1" max="10" value="5" id="speed-slider">
+            <span class="speed-label">FAST</span>
+          </div>
+        </div>
+
+        <div class="bottom-panels">
+          <div class="panel">
+            <div class="panel-title">EXECUTION LOG</div>
+            <div id="log-container"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">LEGEND</div>
+            <div class="legend-grid" id="legend-grid"></div>
+            <div style="margin-top:0.8rem;font-family:var(--mono);font-size:0.65rem;color:var(--text3);line-height:1.6;" id="algo-desc"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function launchApp(algo) {
+  const landing = document.getElementById('landing-section');
+  const landingBg = document.getElementById('landing-bg');
+  const app = document.getElementById('app-section');
+
+  landing.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+  landingBg.style.transition = 'opacity 0.3s ease';
+  landing.style.opacity = '0';
+  landing.style.transform = 'scale(0.98)';
+  landingBg.style.opacity = '0';
+
+  setTimeout(() => {
+    landing.style.display = 'none';
+    landingBg.style.display = 'none';
+    app.style.display = 'flex';
+    app.style.flexDirection = 'column';
+    app.style.opacity = '0';
+    requestAnimationFrame(() => {
+      app.style.transition = 'opacity 0.3s ease';
+      app.style.opacity = '1';
+      buildSidebar();
+      if (algo) loadAlgo(algo);
+      else { resizeCanvas(); renderFrame(-1); }
+    });
+  }, 300);
+}
+
+function backToHome() {
+  clearInterval(playInterval);
+  isPlaying = false;
+  const btn = document.getElementById('btn-play');
+  if (btn) btn.textContent = '▶ PLAY';
+
+  const landing = document.getElementById('landing-section');
+  const landingBg = document.getElementById('landing-bg');
+  const app = document.getElementById('app-section');
+
+  app.style.transition = 'opacity 0.3s ease';
+  app.style.opacity = '0';
+
+  setTimeout(() => {
+    app.style.display = 'none';
+    landing.style.display = 'block';
+    landing.style.opacity = '0';
+    landing.style.transform = 'scale(1.02)';
+    landingBg.style.display = 'block';
+    landingBg.style.opacity = '0';
+    requestAnimationFrame(() => {
+      landing.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      landingBg.style.transition = 'opacity 0.3s ease';
+      landing.style.opacity = '1';
+      landing.style.transform = 'scale(1)';
+      landingBg.style.opacity = '1';
+    });
+  }, 300);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ALGORITHM REGISTRY
+// ═══════════════════════════════════════════════════════════
+const ALGOS = {
+  bubble:    { name:'Bubble Sort',       cat:'sorting', diff:'Beginner',     time:'O(n²)',        space:'O(1)',        color:'#00e5ff' },
+  selection: { name:'Selection Sort',    cat:'sorting', diff:'Beginner',     time:'O(n²)',        space:'O(1)',        color:'#00e5ff' },
+  insertion: { name:'Insertion Sort',    cat:'sorting', diff:'Beginner',     time:'O(n²)',        space:'O(1)',        color:'#00e5ff' },
+  merge:     { name:'Merge Sort',        cat:'sorting', diff:'Intermediate', time:'O(n log n)',   space:'O(n)',        color:'#b06dff' },
+  quick:     { name:'Quick Sort',        cat:'sorting', diff:'Intermediate', time:'O(n log n)',   space:'O(log n)',    color:'#b06dff' },
+  heap:      { name:'Heap Sort',         cat:'sorting', diff:'Advanced',     time:'O(n log n)',   space:'O(1)',        color:'#ff2e88' },
+  linear:    { name:'Linear Search',     cat:'search',  diff:'Beginner',     time:'O(n)',         space:'O(1)',        color:'#3dffb3' },
+  binary:    { name:'Binary Search',     cat:'search',  diff:'Beginner',     time:'O(log n)',     space:'O(1)',        color:'#3dffb3' },
+  jump:      { name:'Jump Search',       cat:'search',  diff:'Intermediate', time:'O(√n)',        space:'O(1)',        color:'#3dffb3' },
+  bfs:       { name:'BFS',               cat:'graph',   diff:'Intermediate', time:'O(V+E)',       space:'O(V)',        color:'#ffb454' },
+  dfs:       { name:'DFS',               cat:'graph',   diff:'Intermediate', time:'O(V+E)',       space:'O(V)',        color:'#ffb454' },
+  dijkstra:  { name:"Dijkstra's",        cat:'graph',   diff:'Advanced',     time:'O((V+E)logV)', space:'O(V)',        color:'#ff4455' },
+  bst_ins:   { name:'BST Insert',        cat:'tree',    diff:'Intermediate', time:'O(h)',         space:'O(n)',        color:'#ff2e88' },
+  bst_tra:   { name:'BST Traversal',     cat:'tree',    diff:'Intermediate', time:'O(n)',         space:'O(h)',        color:'#ff2e88' },
+  stack:     { name:'Stack Ops',         cat:'ds',      diff:'Beginner',     time:'O(1)',         space:'O(n)',        color:'#b06dff' },
+  queue:     { name:'Queue Ops',         cat:'ds',      diff:'Beginner',     time:'O(1)',         space:'O(n)',        color:'#b06dff' },
+  linkedlist:{ name:'Linked List',       cat:'ds',      diff:'Beginner',     time:'O(n)',         space:'O(n)',        color:'#b06dff' },
+};
+
+const DIFF_BADGE = { Beginner:'badge-green', Intermediate:'badge-amber', Advanced:'badge-red' };
+let currentAlgo = null, isPlaying = false, animFrame = null, steps = [], stepIdx = 0;
+let arr = [], cmpCount = 0, swapCount = 0;
+const canvas = document.getElementById('viz-canvas');
+const ctx = canvas.getContext('2d');
+
+// ═══════════════════════════════════════════════════════════
+// SIDEBAR BUILD
+// ═══════════════════════════════════════════════════════════
+const CATS = { sorting:'SORTING ALGORITHMS', search:'SEARCH ALGORITHMS', graph:'GRAPH TRAVERSAL', tree:'TREE OPERATIONS', ds:'DATA STRUCTURES' };
+const DOT_COLORS = { sorting:'#00e5ff', search:'#3dffb3', graph:'#ffb454', tree:'#ff2e88', ds:'#b06dff' };
+
+function buildSidebar(filter='all') {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = '';
+  Object.entries(CATS).forEach(([cat, label]) => {
+    const entries = Object.entries(ALGOS).filter(([,a]) => a.cat===cat && (filter==='all'||filter===cat));
+    if(!entries.length) return;
+    const sec = document.createElement('div'); sec.className='sidebar-section';
+    sec.innerHTML = `<div class="sidebar-label">${label}</div>`;
+    entries.forEach(([key,a]) => {
+      const btn = document.createElement('button');
+      btn.className = 'algo-btn' + (currentAlgo===key?' active':'');
+      btn.id = 'btn-'+key;
+      btn.innerHTML = `<span class="algo-dot" style="background:${DOT_COLORS[cat]}"></span>${a.name}<span class="complexity">${a.time}</span>`;
+      btn.onclick = () => loadAlgo(key);
+      sec.appendChild(btn);
+    });
+    sb.appendChild(sec);
+  });
+}
+
+function filterCategory(cat) {
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  buildSidebar(cat);
+}
+
+// ═══════════════════════════════════════════════════════════
+// LOAD ALGO
+// ═══════════════════════════════════════════════════════════
+function loadAlgo(key) {
+  currentAlgo = key;
+  isPlaying = false; cancelAnimationFrame(animFrame);
+  document.getElementById('splash').classList.add('hidden');
+  const av = document.getElementById('algo-view');
+  av.classList.remove('hidden'); av.style.display='flex';
+  buildSidebar();
+  const a = ALGOS[key];
+  document.getElementById('algo-title').textContent = a.name.toUpperCase();
+  const bd = document.getElementById('badge-diff');
+  bd.className = 'badge ' + (DIFF_BADGE[a.diff]||'badge-amber');
+  bd.textContent = a.diff.toUpperCase();
+  document.getElementById('badge-time').textContent = a.time;
+  document.getElementById('badge-space').textContent = a.space + ' SPACE';
+  document.getElementById('btn-play').textContent = '▶ PLAY';
+  resizeCanvas();
+  generateData();
+  setLegend(key);
+  setDesc(key);
+  log('System initialized. Select PLAY to begin execution.', 'highlight');
+}
+
+function setLegend(key) {
+  const a = ALGOS[key];
+  const legends = {
+    sorting: [['#00e5ff','Comparing'],['#ff2e88','Swapping'],['#3dffb3','Sorted'],['#1a2235','Unsorted']],
+    search:  [['#00e5ff','Current'],['#3dffb3','Found'],['#ffb454','Eliminated'],['#ff2e88','Target']],
+    graph:   [['#3dffb3','Visited'],['#00e5ff','Current'],['#ffb454','In Queue'],['#1a2235','Unvisited']],
+    tree:    [['#ff2e88','Current'],['#00e5ff','Traversed'],['#3dffb3','Inserted'],['#1a2235','Normal']],
+    ds:      [['#00e5ff','Active'],['#ff2e88','Pushed/Enqueued'],['#3dffb3','Popped/Dequeued'],['#1a2235','Idle']],
+  };
+  const cat = a.cat;
+  const lg = document.getElementById('legend-grid');
+  lg.innerHTML = (legends[cat]||[]).map(([c,l])=>`<div class="legend-item"><div class="legend-swatch" style="background:${c};border:1px solid rgba(255,255,255,0.1)"></div>${l}</div>`).join('');
+}
+
+const DESCS = {
+  bubble:'Compare adjacent elements. Swap if out of order. Repeat until no swaps needed. Largest elements bubble to the end each pass.',
+  selection:'Find the minimum element in the unsorted region and swap it to the front. Repeat for each position.',
+  insertion:'Take each element and insert it into its correct position in the already-sorted left portion.',
+  merge:'Divide array in half recursively, then merge sorted halves back together. O(n log n) guaranteed.',
+  quick:'Pick a pivot, partition elements around it, recursively sort each partition. Fast in practice.',
+  heap:'Build a max-heap, then repeatedly extract the maximum element to sort.',
+  linear:'Scan each element one by one until the target is found. O(n) worst case.',
+  binary:'On a sorted array, compare the middle element. Eliminate half the range each step. O(log n).',
+  jump:'Jump ahead √n steps, then linear scan backward. A middle-ground between linear and binary.',
+  bfs:'Breadth-First Search explores all neighbors at current depth before moving deeper. Uses a queue.',
+  dfs:'Depth-First Search explores as far as possible along each branch before backtracking.',
+  dijkstra:"Find shortest paths from source node to all others using a priority queue (greedy relaxation).",
+  bst_ins:'Insert nodes into a Binary Search Tree. Left subtree < root < right subtree.',
+  bst_tra:'Inorder traversal visits nodes in sorted order: left → root → right.',
+  stack:'Last-In-First-Out (LIFO). Push adds to top, Pop removes from top. Like a stack of plates.',
+  queue:'First-In-First-Out (FIFO). Enqueue adds to back, Dequeue removes from front.',
+  linkedlist:'Nodes linked by pointers. O(1) insert at head, O(n) search. No random access.',
+};
+function setDesc(key) { document.getElementById('algo-desc').textContent = DESCS[key]||''; }
+
+// ═══════════════════════════════════════════════════════════
+// DATA GENERATION
+// ═══════════════════════════════════════════════════════════
+function getSize() { return parseInt(document.getElementById('size-slider').value); }
+function getSpeed() { const v=parseInt(document.getElementById('speed-slider').value); return Math.round(800/v); }
+
+function generateData() {
+  const key = currentAlgo;
+  const n = getSize();
+  if(['bubble','selection','insertion','merge','quick','heap'].includes(key)) {
+    arr = Array.from({length:n},()=>Math.floor(Math.random()*90)+10);
+  } else if(['linear','binary','jump'].includes(key)) {
+    arr = Array.from({length:n},(_,i)=>i*3+Math.floor(Math.random()*3)+1).sort((a,b)=>a-b);
+    window.searchTarget = arr[Math.floor(Math.random()*n)];
+  } else if(['bfs','dfs','dijkstra'].includes(key)) {
+    buildGraph(n);
+  } else if(['bst_ins','bst_tra'].includes(key)) {
+    buildBST(n);
+  } else if(key==='stack'||key==='queue') {
+    window.dsData = [];
+  } else if(key==='linkedlist') {
+    window.llData = Array.from({length:Math.min(n,12)},()=>Math.floor(Math.random()*99)+1);
+  }
+  cmpCount=0; swapCount=0; stepIdx=0; steps=[];
+  updateStats(0,0,0,0);
+  clearLog();
+  buildSteps();
+  renderFrame(-1);
+  setCorner('bl','ALG_STATUS: READY');
+}
+
+// ═══════════════════════════════════════════════════════════
+// STEP BUILDERS
+// ═══════════════════════════════════════════════════════════
+function buildSteps() {
+  const key = currentAlgo;
+  steps = [];
+  if(key==='bubble') buildBubble();
+  else if(key==='selection') buildSelection();
+  else if(key==='insertion') buildInsertion();
+  else if(key==='merge') buildMerge();
+  else if(key==='quick') buildQuick();
+  else if(key==='heap') buildHeap();
+  else if(key==='linear') buildLinear();
+  else if(key==='binary') buildBinarySearch();
+  else if(key==='jump') buildJump();
+  else if(key==='bfs') buildBFS();
+  else if(key==='dfs') buildDFS();
+  else if(key==='dijkstra') buildDijkstra();
+  else if(key==='bst_ins') buildBSTInsert();
+  else if(key==='bst_tra') buildBSTTraversal();
+  else if(key==='stack') buildStackOps();
+  else if(key==='queue') buildQueueOps();
+  else if(key==='linkedlist') buildLL();
+  document.getElementById('stat-step').textContent = '0 / ' + steps.length;
+}
+
+function buildBubble() {
+  const a=[...arr]; const n=a.length;
+  for(let i=0;i<n-1;i++) for(let j=0;j<n-1-i;j++) {
+    steps.push({type:'cmp',arr:[...a],hi:[j,j+1],sorted:Array.from({length:i},(_,k)=>n-1-k),msg:`Compare a[${j}]=${a[j]} vs a[${j+1}]=${a[j+1]}`});
+    if(a[j]>a[j+1]) { [a[j],a[j+1]]=[a[j+1],a[j]]; steps.push({type:'swap',arr:[...a],hi:[j,j+1],sorted:Array.from({length:i},(_,k)=>n-1-k),msg:`Swap! a[${j}]↔a[${j+1}]`}); }
+  }
+  steps.push({type:'done',arr:[...a],hi:[],sorted:Array.from({length:n},(_,i)=>i),msg:'Sorted! All elements in place.'});
+}
+function buildSelection() {
+  const a=[...arr]; const n=a.length; const sorted=[];
+  for(let i=0;i<n-1;i++) {
+    let mi=i;
+    for(let j=i+1;j<n;j++) {
+      steps.push({type:'cmp',arr:[...a],hi:[mi,j],sorted:[...sorted],msg:`Compare min a[${mi}]=${a[mi]} vs a[${j}]=${a[j]}`});
+      if(a[j]<a[mi]) mi=j;
+    }
+    if(mi!==i) { [a[i],a[mi]]=[a[mi],a[i]]; steps.push({type:'swap',arr:[...a],hi:[i,mi],sorted:[...sorted],msg:`Swap a[${i}] with min a[${mi}]`}); }
+    sorted.push(i);
+  }
+  sorted.push(n-1);
+  steps.push({type:'done',arr:[...a],hi:[],sorted:[...sorted],msg:'Selection Sort complete!'});
+}
+function buildInsertion() {
+  const a=[...arr]; const n=a.length;
+  for(let i=1;i<n;i++) {
+    let j=i;
+    steps.push({type:'cmp',arr:[...a],hi:[i],sorted:Array.from({length:i},(_,k)=>k),msg:`Inserting a[${i}]=${a[i]}`});
+    while(j>0&&a[j-1]>a[j]) {
+      steps.push({type:'swap',arr:[...a],hi:[j-1,j],sorted:Array.from({length:i},(_,k)=>k),msg:`Shift: a[${j-1}]=${a[j-1]} > a[${j}]=${a[j]}`});
+      [a[j-1],a[j]]=[a[j],a[j-1]]; j--;
+    }
+  }
+  steps.push({type:'done',arr:[...a],hi:[],sorted:Array.from({length:n},(_,i)=>i),msg:'Insertion Sort complete!'});
+}
+function buildMerge() {
+  const a=[...arr]; const ms=[];
+  function mrg(arr,lo,hi) {
+    if(lo>=hi) return;
+    const mid=Math.floor((lo+hi)/2);
+    mrg(arr,lo,mid); mrg(arr,mid+1,hi);
+    const left=arr.slice(lo,mid+1), right=arr.slice(mid+1,hi+1);
+    let i=0,j=0,k=lo;
+    while(i<left.length&&j<right.length) {
+      ms.push({type:'cmp',arr:[...arr],hi:[lo+i,mid+1+j],sorted:[],msg:`Merge: Compare ${left[i]} vs ${right[j]}`});
+      if(left[i]<=right[j]) arr[k++]=left[i++]; else arr[k++]=right[j++];
+      ms.push({type:'swap',arr:[...arr],hi:[k-1],sorted:[],msg:`Place ${arr[k-1]} at index ${k-1}`});
+    }
+    while(i<left.length) { arr[k++]=left[i++]; ms.push({type:'swap',arr:[...arr],hi:[k-1],sorted:[],msg:`Copy ${arr[k-1]}`}); }
+    while(j<right.length) { arr[k++]=right[j++]; ms.push({type:'swap',arr:[...arr],hi:[k-1],sorted:[],msg:`Copy ${arr[k-1]}`}); }
+  }
+  mrg(a,0,a.length-1);
+  ms.push({type:'done',arr:[...a],hi:[],sorted:Array.from({length:a.length},(_,i)=>i),msg:'Merge Sort complete!'});
+  steps.push(...ms);
+}
+function buildQuick() {
+  const a=[...arr]; const qs=[];
+  function qk(arr,lo,hi) {
+    if(lo>=hi) return;
+    const pivot=arr[hi]; let i=lo-1;
+    for(let j=lo;j<hi;j++) {
+      qs.push({type:'cmp',arr:[...arr],hi:[j,hi],sorted:[],msg:`Compare a[${j}]=${arr[j]} with pivot=${pivot}`});
+      if(arr[j]<=pivot) { i++; [arr[i],arr[j]]=[arr[j],arr[i]]; qs.push({type:'swap',arr:[...arr],hi:[i,j],sorted:[],msg:`Swap a[${i}]↔a[${j}]`}); }
+    }
+    [arr[i+1],arr[hi]]=[arr[hi],arr[i+1]];
+    qs.push({type:'swap',arr:[...arr],hi:[i+1,hi],sorted:[i+1],msg:`Pivot ${pivot} placed at index ${i+1}`});
+    qk(arr,lo,i); qk(arr,i+2,hi);
+  }
+  qk(a,0,a.length-1);
+  qs.push({type:'done',arr:[...a],hi:[],sorted:Array.from({length:a.length},(_,i)=>i),msg:'Quick Sort complete!'});
+  steps.push(...qs);
+}
+function buildHeap() {
+  const a=[...arr]; const n=a.length; const hs=[];
+  function heapify(arr,n,i) {
+    let largest=i, l=2*i+1, r=2*i+2;
+    hs.push({type:'cmp',arr:[...arr],hi:[i,l<n?l:-1,r<n?r:-1].filter(x=>x>=0),sorted:[],msg:`Heapify: check node ${i}`});
+    if(l<n&&arr[l]>arr[largest]) largest=l;
+    if(r<n&&arr[r]>arr[largest]) largest=r;
+    if(largest!==i) { [arr[i],arr[largest]]=[arr[largest],arr[i]]; hs.push({type:'swap',arr:[...arr],hi:[i,largest],sorted:[],msg:`Swap ${arr[i]}↔${arr[largest]}`}); heapify(arr,n,largest); }
+  }
+  for(let i=Math.floor(n/2)-1;i>=0;i--) heapify(a,n,i);
+  const sorted=[];
+  for(let i=n-1;i>0;i--) { [a[0],a[i]]=[a[i],a[0]]; sorted.push(i); hs.push({type:'swap',arr:[...a],hi:[0,i],sorted:[...sorted],msg:`Extract max ${a[i]} to position ${i}`}); heapify(a,i,0); }
+  sorted.push(0);
+  hs.push({type:'done',arr:[...a],hi:[],sorted:[...sorted],msg:'Heap Sort complete!'});
+  steps.push(...hs);
+}
+function buildLinear() {
+  const a=[...arr], t=window.searchTarget;
+  for(let i=0;i<a.length;i++) {
+    steps.push({type:'cmp',arr:a,cur:i,target:t,found:-1,eliminated:Array.from({length:i},(_,k)=>k),msg:`Check a[${i}]=${a[i]} == ${t}? ${a[i]===t?'YES!':'No'}`});
+    if(a[i]===t) { steps.push({type:'done',arr:a,cur:i,target:t,found:i,eliminated:[],msg:`Found ${t} at index ${i}!`}); return; }
+  }
+  steps.push({type:'done',arr:a,cur:-1,target:t,found:-1,eliminated:Array.from({length:a.length},(_,i)=>i),msg:`${t} not found in array.`});
+}
+function buildBinarySearch() {
+  const a=[...arr], t=window.searchTarget;
+  let lo=0, hi=a.length-1, elim=[];
+  while(lo<=hi) {
+    const mid=Math.floor((lo+hi)/2);
+    steps.push({type:'cmp',arr:a,lo,hi,mid,target:t,found:-1,eliminated:[...elim],msg:`lo=${lo} hi=${hi} mid=${mid} a[mid]=${a[mid]}`});
+    if(a[mid]===t) { steps.push({type:'done',arr:a,lo,hi,mid,target:t,found:mid,eliminated:[...elim],msg:`Found ${t} at index ${mid}!`}); return; }
+    else if(a[mid]<t) { for(let i=lo;i<=mid;i++) elim.push(i); lo=mid+1; steps.push({type:'cmp',arr:a,lo,hi,mid,target:t,found:-1,eliminated:[...elim],msg:`${a[mid]} < ${t}: search right half`}); }
+    else { for(let i=mid;i<=hi;i++) elim.push(i); hi=mid-1; steps.push({type:'cmp',arr:a,lo,hi,mid,target:t,found:-1,eliminated:[...elim],msg:`${a[mid]} > ${t}: search left half`}); }
+  }
+  steps.push({type:'done',arr:a,lo:0,hi:a.length-1,mid:-1,target:t,found:-1,eliminated:elim,msg:`${t} not found.`});
+}
+function buildJump() {
+  const a=[...arr], t=window.searchTarget, n=a.length, step=Math.floor(Math.sqrt(n));
+  let prev=0, elim=[];
+  while(prev<n&&a[Math.min(step,n)-1]<t) {
+    const e=Math.min(step,n)-1;
+    steps.push({type:'cmp',arr:a,cur:e,target:t,found:-1,eliminated:[...elim],msg:`Jump to index ${e}: a[${e}]=${a[e]} < ${t}, jump again`});
+    for(let i=prev;i<Math.min(step,n);i++) elim.push(i);
+    prev=step; step+=Math.floor(Math.sqrt(n));
+  }
+  for(let i=prev;i<Math.min(step,n)&&i<n;i++) {
+    steps.push({type:'cmp',arr:a,cur:i,target:t,found:-1,eliminated:[...elim],msg:`Linear scan: a[${i}]=${a[i]}`});
+    if(a[i]===t) { steps.push({type:'done',arr:a,cur:i,target:t,found:i,eliminated:[...elim],msg:`Found ${t} at index ${i}!`}); return; }
+  }
+  steps.push({type:'done',arr:a,cur:-1,target:t,found:-1,eliminated:elim,msg:`${t} not found.`});
+}
+
+let graphNodes=[], graphEdges=[];
+function buildGraph(n) {
+  const count=Math.min(n,10);
+  const W=canvas.width||600, H=canvas.height||300;
+  const cx=W/2, cy=H/2, r=Math.min(W,H)*0.35;
+  graphNodes=Array.from({length:count},(_,i)=>({id:i,x:cx+r*Math.cos(2*Math.PI*i/count-Math.PI/2),y:cy+r*Math.sin(2*Math.PI*i/count-Math.PI/2),dist:i===0?0:Infinity}));
+  graphEdges=[];
+  for(let i=0;i<count;i++) { graphEdges.push({from:i,to:(i+1)%count,w:Math.floor(Math.random()*9)+1}); if(Math.random()>0.4&&i+2<count) graphEdges.push({from:i,to:i+2,w:Math.floor(Math.random()*9)+1}); }
+}
+function buildBFS() {
+  const queue=[0], order=[], visited_set=new Set([0]);
+  while(queue.length) {
+    const cur=queue.shift(); order.push(cur);
+    steps.push({type:'bfs',visited:[...order],queue:[...queue],current:cur,msg:`Visit node ${cur}. Queue: [${queue}]`});
+    const nbrs=graphEdges.filter(e=>e.from===cur||e.to===cur).map(e=>e.from===cur?e.to:e.from);
+    for(const nb of nbrs) if(!visited_set.has(nb)) { visited_set.add(nb); queue.push(nb); steps.push({type:'bfs',visited:[...order],queue:[...queue],current:cur,msg:`Enqueue neighbor ${nb}`}); }
+  }
+  steps.push({type:'done',visited:order,queue:[],current:-1,msg:'BFS complete! All reachable nodes visited.'});
+}
+function buildDFS() {
+  const visited=[], visited_set=new Set();
+  function dfs(v) {
+    visited_set.add(v); visited.push(v);
+    steps.push({type:'dfs',visited:[...visited],current:v,stack:[...visited],msg:`Visit node ${v}`});
+    const nbrs=graphEdges.filter(e=>e.from===v||e.to===v).map(e=>e.from===v?e.to:e.from);
+    for(const nb of nbrs) if(!visited_set.has(nb)) { steps.push({type:'dfs',visited:[...visited],current:v,stack:[...visited],msg:`Go deeper: ${v}→${nb}`}); dfs(nb); }
+  }
+  dfs(0);
+  steps.push({type:'done',visited,current:-1,stack:[],msg:'DFS complete!'});
+}
+function buildDijkstra() {
+  const dist=graphNodes.map((_,i)=>i===0?0:Infinity), visited=new Set(), prev={};
+  steps.push({type:'dijk',dist:[...dist],visited:new Set(),current:0,msg:`Start: node 0, dist=0`});
+  for(let iter=0;iter<graphNodes.length;iter++) {
+    let u=-1;
+    for(let i=0;i<dist.length;i++) if(!visited.has(i)&&(u===-1||dist[i]<dist[u])) u=i;
+    if(u===-1||dist[u]===Infinity) break;
+    visited.add(u);
+    const nbrs=graphEdges.filter(e=>e.from===u||e.to===u);
+    for(const e of nbrs) {
+      const v=e.from===u?e.to:e.from, nd=dist[u]+e.w;
+      if(nd<dist[v]) { dist[v]=nd; prev[v]=u; steps.push({type:'dijk',dist:[...dist],visited:new Set(visited),current:u,msg:`Relax edge ${u}→${v}: dist=${nd}`}); }
+    }
+    steps.push({type:'dijk',dist:[...dist],visited:new Set(visited),current:u,msg:`Node ${u} settled. dist=${dist[u]}`});
+  }
+  steps.push({type:'done',dist:[...dist],visited:new Set([...Array(graphNodes.length).keys()]),current:-1,msg:'Dijkstra complete! Shortest paths found.'});
+}
+
+let bstNodes=[], bstEdges=[], insertVals=[];
+function buildBST(n) {
+  bstNodes=[]; bstEdges=[]; insertVals=[];
+  const count=Math.min(n,12);
+  for(let i=0;i<count;i++) insertVals.push(Math.floor(Math.random()*90)+5);
+}
+function bstInsert(val) {
+  if(!bstNodes.length) { bstNodes.push({id:0,val,x:0,y:0}); return; }
+  let cur=0, id=bstNodes.length;
+  while(true) {
+    const node=bstNodes[cur];
+    if(val<node.val) {
+      const le=bstEdges.find(e=>e.from===cur&&e.dir==='L');
+      if(le) cur=le.to; else { bstNodes.push({id,val,x:0,y:0}); bstEdges.push({from:cur,to:id,dir:'L'}); return; }
+    } else {
+      const re=bstEdges.find(e=>e.from===cur&&e.dir==='R');
+      if(re) cur=re.to; else { bstNodes.push({id,val,x:0,y:0}); bstEdges.push({from:cur,to:id,dir:'R'}); return; }
+    }
+  }
+}
+function layoutBST() {
+  if(!bstNodes.length) return;
+  const W=canvas.width||600, H=canvas.height||300;
+  function layout(id,depth,lo,hi) {
+    if(id<0||id>=bstNodes.length) return;
+    bstNodes[id].x=((lo+hi)/2)*W; bstNodes[id].y=(depth+1)*(H/5)+20;
+    const le=bstEdges.find(e=>e.from===id&&e.dir==='L');
+    const re=bstEdges.find(e=>e.from===id&&e.dir==='R');
+    if(le) layout(le.to,depth+1,lo,(lo+hi)/2);
+    if(re) layout(re.to,depth+1,(lo+hi)/2,hi);
+  }
+  layout(0,0,0,1);
+}
+function buildBSTInsert() {
+  for(const val of insertVals) {
+    bstInsert(val); layoutBST();
+    steps.push({type:'bst',nodes:bstNodes.map(n=>({...n})),edges:[...bstEdges],highlight:[bstNodes.length-1],msg:`Insert ${val} into BST`});
+  }
+  steps.push({type:'done',nodes:bstNodes.map(n=>({...n})),edges:[...bstEdges],highlight:[],msg:'BST construction complete!'});
+}
+function buildBSTTraversal() {
+  for(const val of insertVals) bstInsert(val);
+  layoutBST();
+  const order=[];
+  function inorder(id) {
+    if(id<0||id>=bstNodes.length) return;
+    const le=bstEdges.find(e=>e.from===id&&e.dir==='L');
+    const re=bstEdges.find(e=>e.from===id&&e.dir==='R');
+    if(le) inorder(le.to);
+    order.push(id);
+    steps.push({type:'bst',nodes:bstNodes.map(n=>({...n})),edges:[...bstEdges],highlight:[...order],msg:`Inorder: visit node ${bstNodes[id].val}`});
+    if(re) inorder(re.to);
+  }
+  inorder(0);
+  steps.push({type:'done',nodes:bstNodes.map(n=>({...n})),edges:[...bstEdges],highlight:[...order],msg:'Inorder traversal complete! Values in sorted order.'});
+}
+function buildStackOps() {
+  const st=[], ops=['push','push','push','push','pop','push','pop','pop'];
+  const vals=[42,17,88,5,0,31,0,0];
+  for(let i=0;i<ops.length;i++) {
+    if(ops[i]==='push') { st.push(vals[i]); steps.push({type:'stack',stack:[...st],op:'push',val:vals[i],msg:`PUSH ${vals[i]} → stack top`}); }
+    else if(st.length) { const v=st.pop(); steps.push({type:'stack',stack:[...st],op:'pop',val:v,msg:`POP ${v} ← from top`}); }
+  }
+  steps.push({type:'done',stack:[...st],op:'done',val:0,msg:`Final stack: [${st.join(', ')}]`});
+}
+function buildQueueOps() {
+  const q=[], ops=['enq','enq','enq','deq','enq','deq','enq','deq'];
+  const vals=[10,25,37,0,54,0,68,0];
+  for(let i=0;i<ops.length;i++) {
+    if(ops[i]==='enq') { q.push(vals[i]); steps.push({type:'queue',queue:[...q],op:'enqueue',val:vals[i],msg:`ENQUEUE ${vals[i]} → rear`}); }
+    else if(q.length) { const v=q.shift(); steps.push({type:'queue',queue:[...q],op:'dequeue',val:v,msg:`DEQUEUE ${v} ← from front`}); }
+  }
+  steps.push({type:'done',queue:[...q],op:'done',val:0,msg:`Final queue: [${q.join(' → ')}]`});
+}
+function buildLL() {
+  const nodes=[...window.llData];
+  for(let i=0;i<=nodes.length;i++) steps.push({type:'ll',nodes:nodes.slice(0,i),highlight:i-1,msg:i===0?'Empty list':i<nodes.length?`Insert node ${nodes[i-1]}, link to next`:`Linked list complete: ${nodes.join(' → ')}`});
+  steps.push({type:'done',nodes:[...nodes],highlight:-1,msg:`Linked list: ${nodes.join(' → ')} → NULL`});
+}
+
+// ═══════════════════════════════════════════════════════════
+// CANVAS RESIZE
+// ═══════════════════════════════════════════════════════════
+function resizeCanvas() {
+  const area = document.getElementById('canvas-area');
+  const rect = area.getBoundingClientRect();
+  canvas.width = rect.width || 700;
+  canvas.height = rect.height || 320;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════════════════════
+function renderFrame(idx) {
+  const W=canvas.width, H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  if(idx<0||idx>=steps.length) { renderIdle(W,H); return; }
+  const s=steps[idx];
+  const key=currentAlgo;
+  if(['bubble','selection','insertion','merge','quick','heap'].includes(key)) renderBars(s,W,H);
+  else if(['linear','binary','jump'].includes(key)) renderSearch(s,W,H);
+  else if(['bfs','dfs','dijkstra'].includes(key)) renderGraph(s,W,H);
+  else if(['bst_ins','bst_tra'].includes(key)) renderTree(s,W,H);
+  else if(key==='stack') renderStack(s,W,H);
+  else if(key==='queue') renderQueue(s,W,H);
+  else if(key==='linkedlist') renderLL(s,W,H);
+  cmpCount += (s.type==='cmp')?1:0;
+  swapCount += (s.type==='swap')?1:0;
+  updateStats(cmpCount, swapCount, idx+1, steps.length);
+  log(s.msg, s.type==='done'?'done':s.type==='swap'?'swap':'');
+  setCorner('bl', s.type==='done'?'ALG_STATUS: COMPLETE':'ALG_STATUS: RUNNING');
+}
+
+function renderIdle(W,H) {
+  ctx.font = `14px 'Share Tech Mono'`;
+  ctx.fillStyle = 'rgba(0,229,255,0.2)';
+  ctx.textAlign='center';
+  ctx.fillText('[ SELECT AN ALGORITHM AND PRESS PLAY ]', W/2, H/2);
+}
+
+function renderBars(s,W,H) {
+  if(!s.arr) return;
+  const n=s.arr.length, mx=Math.max(...s.arr);
+  const pad=16, barW=(W-pad*2)/n, maxH=H-60;
+  const sorted=new Set(s.sorted||[]), hi=new Set(s.hi||[]);
+  for(let i=0;i<n;i++) {
+    const bh=Math.max(4,(s.arr[i]/mx)*maxH);
+    const x=pad+i*barW, y=H-32-bh;
+    let color='#1a2235', glow=false;
+    if(sorted.has(i)) { color='#3dffb3'; glow=true; }
+    if(hi.has(i)) { color=s.type==='swap'?'#ff2e88':'#00e5ff'; glow=true; }
+    ctx.fillStyle=color;
+    if(glow) { ctx.shadowColor=color; ctx.shadowBlur=12; } else { ctx.shadowBlur=0; }
+    ctx.fillRect(x+1,y,barW-2,bh);
+    ctx.shadowBlur=0;
+    ctx.strokeStyle=hi.has(i)?color:'rgba(0,229,255,0.1)'; ctx.lineWidth=1;
+    ctx.strokeRect(x+1,y,barW-2,bh);
+    if(barW>14) {
+      ctx.fillStyle=hi.has(i)?'#000':'rgba(0,229,255,0.5)';
+      ctx.font=`${Math.min(10,barW-4)}px 'Share Tech Mono'`;
+      ctx.textAlign='center';
+      ctx.fillText(s.arr[i],x+barW/2,H-18);
+    }
+  }
+  ctx.fillStyle='rgba(0,229,255,0.08)';
+  ctx.fillRect(pad,H-30,W-pad*2,1);
+}
+
+function renderSearch(s,W,H) {
+  if(!s.arr) return;
+  const n=s.arr.length, pad=24;
+  const cellW=(W-pad*2)/n, cellH=44, cy=H/2-cellH/2;
+  const elim=new Set(s.eliminated||[]);
+  for(let i=0;i<n;i++) {
+    const x=pad+i*cellW;
+    let bg='#1a2235', border='rgba(0,229,255,0.15)', tc='rgba(0,229,255,0.6)', glow=false;
+    if(elim.has(i)) { bg='#0a0f1a'; border='rgba(255,68,85,0.2)'; tc='rgba(255,68,85,0.3)'; }
+    if(i===s.cur||i===s.mid) { bg='#001a2a'; border='#00e5ff'; tc='#00e5ff'; glow=true; }
+    if(i===s.found&&s.found>=0) { bg='#003020'; border='#3dffb3'; tc='#3dffb3'; glow=true; }
+    if(s.lo!==undefined&&i>=s.lo&&i<=s.hi&&!elim.has(i)) { border='rgba(0,229,255,0.4)'; }
+    if(glow) { ctx.shadowColor=border; ctx.shadowBlur=16; }
+    ctx.fillStyle=bg; ctx.fillRect(x+1,cy,cellW-2,cellH);
+    ctx.strokeStyle=border; ctx.lineWidth=1.5; ctx.strokeRect(x+1,cy,cellW-2,cellH);
+    ctx.shadowBlur=0;
+    ctx.fillStyle=tc; ctx.font=`bold ${Math.min(14,cellW-4)}px 'Share Tech Mono'`;
+    ctx.textAlign='center'; ctx.fillText(s.arr[i],x+cellW/2,cy+cellH/2+5);
+    ctx.fillStyle='rgba(0,229,255,0.3)'; ctx.font=`9px 'Share Tech Mono'`;
+    ctx.fillText(i,x+cellW/2,cy+cellH+14);
+  }
+  ctx.fillStyle='#ffb454'; ctx.font=`11px 'Share Tech Mono'`; ctx.textAlign='left';
+  ctx.fillText(`TARGET: ${s.target}`, pad, cy-14);
+  if(s.found>=0) { ctx.fillStyle='#3dffb3'; ctx.fillText(`FOUND AT INDEX ${s.found}`, pad+120, cy-14); }
+  if(s.lo!==undefined) {
+    const lx=pad+s.lo*cellW+cellW/2, hx=pad+s.hi*cellW+cellW/2, mx2=pad+(s.mid||0)*cellW+cellW/2;
+    ctx.font='10px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillStyle='#00e5ff'; ctx.fillText('LO',lx,cy+cellH+26);
+    ctx.fillStyle='#ffb454'; ctx.fillText('MID',mx2,cy+cellH+26);
+    ctx.fillStyle='#ff2e88'; ctx.fillText('HI',hx,cy+cellH+26);
+  }
+}
+
+function renderGraph(s,W,H) {
+  const visited=new Set(s.visited||[]);
+  const inQueue=new Set(s.queue||[]);
+  for(const e of graphEdges) {
+    const fn=graphNodes[e.from], tn=graphNodes[e.to];
+    const isVis=visited.has(e.from)&&visited.has(e.to);
+    ctx.strokeStyle=isVis?'rgba(61,255,179,0.6)':'rgba(0,229,255,0.2)';
+    ctx.lineWidth=isVis?2:1;
+    ctx.beginPath(); ctx.moveTo(fn.x,fn.y); ctx.lineTo(tn.x,tn.y); ctx.stroke();
+    const mx=(fn.x+tn.x)/2, my=(fn.y+tn.y)/2;
+    ctx.fillStyle='rgba(255,180,84,0.7)'; ctx.font='10px Share Tech Mono'; ctx.textAlign='center';
+    if(currentAlgo==='dijkstra') ctx.fillText(e.w,mx,my-5);
+  }
+  for(const node of graphNodes) {
+    const isCur=node.id===s.current;
+    const isVis=visited.has(node.id);
+    const isQ=inQueue&&inQueue.has(node.id);
+    let col='#1a2235', stroke='rgba(0,229,255,0.3)', tc='rgba(0,229,255,0.5)';
+    if(isVis) { col='#003020'; stroke='#3dffb3'; tc='#3dffb3'; }
+    if(isQ) { col='#1a1000'; stroke='#ffb454'; tc='#ffb454'; }
+    if(isCur) { col='#001a2a'; stroke='#00e5ff'; tc='#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=20; }
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(node.x,node.y,22,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke(); ctx.shadowBlur=0;
+    ctx.fillStyle=tc; ctx.font='bold 13px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(node.id,node.x,node.y+5);
+    if(currentAlgo==='dijkstra'&&s.dist) {
+      const d=s.dist[node.id];
+      ctx.fillStyle='rgba(255,180,84,0.8)'; ctx.font='9px Share Tech Mono';
+      ctx.fillText(d===Infinity?'∞':d,node.x,node.y+30);
+    }
+  }
+}
+
+function renderTree(s,W,H) {
+  if(!s.nodes||!s.nodes.length) return;
+  const hi=new Set(s.highlight||[]);
+  for(const e of s.edges) {
+    const fn=s.nodes[e.from], tn=s.nodes[e.to];
+    if(!fn||!tn) continue;
+    ctx.strokeStyle='rgba(0,229,255,0.2)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(fn.x,fn.y); ctx.lineTo(tn.x,tn.y); ctx.stroke();
+    ctx.fillStyle='rgba(0,229,255,0.4)'; ctx.font='9px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(e.dir,(fn.x+tn.x)/2+4,(fn.y+tn.y)/2);
+  }
+  for(const node of s.nodes) {
+    const isHi=hi.has(node.id);
+    const col=isHi?'#1a003a':'#1a2235';
+    const stroke=isHi?'#ff2e88':'rgba(0,229,255,0.3)';
+    const tc=isHi?'#ff2e88':'rgba(0,229,255,0.7)';
+    if(isHi) { ctx.shadowColor='#ff2e88'; ctx.shadowBlur=16; }
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(node.x,node.y,18,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke(); ctx.shadowBlur=0;
+    ctx.fillStyle=tc; ctx.font='bold 11px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(node.val,node.x,node.y+4);
+  }
+}
+
+function renderStack(s,W,H) {
+  const st=s.stack||[], maxVisible=10;
+  const bw=120, bh=38, sx=(W-bw)/2, sy=H-60;
+  ctx.fillStyle='rgba(0,229,255,0.1)'; ctx.strokeStyle='rgba(0,229,255,0.3)'; ctx.lineWidth=1;
+  ctx.fillRect(sx-4,sy-maxVisible*bh-10,bw+8,maxVisible*bh+60);
+  ctx.strokeRect(sx-4,sy-maxVisible*bh-10,bw+8,maxVisible*bh+60);
+  ctx.fillStyle='rgba(0,229,255,0.5)'; ctx.font='10px Share Tech Mono'; ctx.textAlign='center';
+  ctx.fillText('STACK',W/2,sy-maxVisible*bh-18);
+  for(let i=0;i<st.length&&i<maxVisible;i++) {
+    const y=sy-(i+1)*bh;
+    const isTop=i===st.length-1;
+    ctx.fillStyle=isTop?(s.op==='push'?'rgba(0,229,255,0.15)':'rgba(255,46,136,0.15)'):'rgba(26,34,53,0.9)';
+    ctx.fillRect(sx,y,bw,bh-2);
+    ctx.strokeStyle=isTop?'#00e5ff':'rgba(0,229,255,0.2)'; ctx.lineWidth=isTop?2:1;
+    ctx.strokeRect(sx,y,bw,bh-2);
+    ctx.fillStyle=isTop?'#00e5ff':'rgba(0,229,255,0.6)'; ctx.font=`${isTop?'bold ':''} 14px Share Tech Mono`;
+    ctx.textAlign='center'; ctx.fillText(st[i],sx+bw/2,y+24);
+  }
+  if(st.length) { ctx.fillStyle='#00e5ff'; ctx.font='10px Share Tech Mono'; ctx.textAlign='left'; ctx.fillText('← TOP',sx+bw+8,sy-st.length*bh+bh/2+4); }
+  ctx.fillStyle=s.op==='push'?'#3dffb3':'#ff2e88'; ctx.font='bold 12px Share Tech Mono'; ctx.textAlign='center';
+  ctx.fillText(s.op==='done'?'DONE':`${s.op.toUpperCase()} ${s.val||''}`,W/2,H-20);
+}
+
+function renderQueue(s,W,H) {
+  const q=s.queue||[], maxVisible=8;
+  const bw=64, bh=52, startX=80, sy=(H-bh)/2;
+  ctx.fillStyle='rgba(61,255,179,0.07)'; ctx.strokeStyle='rgba(61,255,179,0.2)'; ctx.lineWidth=1;
+  ctx.fillRect(startX-8,sy-8,maxVisible*bw+16,bh+16);
+  ctx.strokeRect(startX-8,sy-8,maxVisible*bw+16,bh+16);
+  ctx.fillStyle='rgba(61,255,179,0.5)'; ctx.font='10px Share Tech Mono'; ctx.textAlign='left';
+  ctx.fillText('FRONT →',8,sy+bh/2+4);
+  ctx.textAlign='right'; ctx.fillText('← REAR',W-8,sy+bh/2+4);
+  for(let i=0;i<q.length&&i<maxVisible;i++) {
+    const x=startX+i*bw;
+    const isFront=i===0, isRear=i===q.length-1;
+    ctx.fillStyle=isFront?'rgba(0,229,255,0.12)':isRear?'rgba(61,255,179,0.12)':'rgba(26,34,53,0.9)';
+    ctx.fillRect(x,sy,bw-4,bh);
+    ctx.strokeStyle=isFront?'#00e5ff':isRear?'#3dffb3':'rgba(0,229,255,0.2)'; ctx.lineWidth=isFront||isRear?2:1;
+    ctx.strokeRect(x,sy,bw-4,bh);
+    ctx.fillStyle=(isFront||isRear)?'#00e5ff':'rgba(0,229,255,0.6)'; ctx.font='bold 14px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(q[i],x+(bw-4)/2,sy+bh/2+5);
+  }
+  ctx.fillStyle=s.op==='dequeue'?'#ff2e88':'#3dffb3'; ctx.font='bold 12px Share Tech Mono'; ctx.textAlign='center';
+  ctx.fillText(`${(s.op||'').toUpperCase()} ${s.val||''}`,W/2,H-16);
+}
+
+function renderLL(s,W,H) {
+  const nodes=s.nodes||[], n=nodes.length;
+  const nodeR=24, gap=80, startX=40, cy=H/2;
+  for(let i=0;i<n;i++) {
+    const x=startX+i*(nodeR*2+gap)+nodeR, isHi=i===s.highlight;
+    if(i<n-1) {
+      const nx=startX+(i+1)*(nodeR*2+gap)+nodeR;
+      ctx.strokeStyle='rgba(0,229,255,0.5)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(x+nodeR+2,cy); ctx.lineTo(nx-nodeR-2,cy); ctx.stroke();
+      ctx.fillStyle='rgba(0,229,255,0.5)'; ctx.beginPath();
+      ctx.moveTo(nx-nodeR-2,cy); ctx.lineTo(nx-nodeR-10,cy-5); ctx.lineTo(nx-nodeR-10,cy+5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='rgba(0,229,255,0.3)'; ctx.font='8px Share Tech Mono'; ctx.textAlign='center';
+      ctx.fillText('next →',(x+nodeR+nx-nodeR)/2,cy-10);
+    }
+    if(isHi) { ctx.shadowColor='#ff2e88'; ctx.shadowBlur=20; }
+    ctx.fillStyle=isHi?'#1a003a':'#1a2235';
+    ctx.beginPath(); ctx.arc(x,cy,nodeR,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=isHi?'#ff2e88':'rgba(0,229,255,0.4)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.shadowBlur=0;
+    ctx.fillStyle=isHi?'#ff2e88':'#00e5ff'; ctx.font='bold 12px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(nodes[i],x,cy+5);
+    ctx.fillStyle='rgba(0,229,255,0.3)'; ctx.font='8px Share Tech Mono';
+    ctx.fillText('data',x,cy+nodeR+14);
+  }
+  if(n>0) {
+    const nx=startX+n*(nodeR*2+gap)+nodeR-nodeR;
+    ctx.strokeStyle='rgba(255,68,85,0.4)'; ctx.lineWidth=1.5;
+    ctx.strokeRect(nx,cy-16,36,32);
+    ctx.fillStyle='rgba(255,68,85,0.5)'; ctx.font='9px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText('NULL',nx+18,cy+4);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// PLAYBACK CONTROLS
+// ═══════════════════════════════════════════════════════════
+let playInterval=null;
+
+function playPause() {
+  isPlaying=!isPlaying;
+  document.getElementById('btn-play').textContent=isPlaying?'⏸ PAUSE':'▶ PLAY';
+  if(isPlaying) runPlay(); else clearInterval(playInterval);
+}
+
+function runPlay() {
+  clearInterval(playInterval);
+  playInterval=setInterval(()=>{
+    if(stepIdx>=steps.length) { clearInterval(playInterval); isPlaying=false; document.getElementById('btn-play').textContent='▶ PLAY'; return; }
+    renderFrame(stepIdx++);
+  }, getSpeed());
+}
+
+function stepOnce() {
+  if(stepIdx<steps.length) renderFrame(stepIdx++);
+}
+
+function restartAlgo() {
+  clearInterval(playInterval); isPlaying=false;
+  document.getElementById('btn-play').textContent='▶ PLAY';
+  stepIdx=0; cmpCount=0; swapCount=0; clearLog();
+  buildSteps(); renderFrame(-1); updateStats(0,0,0,0);
+  setCorner('bl','ALG_STATUS: READY');
+}
+
+function randomize() {
+  clearInterval(playInterval); isPlaying=false;
+  document.getElementById('btn-play').textContent='▶ PLAY';
+  generateData();
+}
+
+function changeSize(v) {
+  document.getElementById('size-val').textContent=v;
+  randomize();
+}
+
+// ═══════════════════════════════════════════════════════════
+// STATS + LOG + HELPERS
+// ═══════════════════════════════════════════════════════════
+function updateStats(c,sw,idx,total) {
+  document.getElementById('stat-cmp').textContent=c;
+  document.getElementById('stat-swap').textContent=sw;
+  document.getElementById('stat-step').textContent=`${idx} / ${total}`;
+  document.getElementById('step-info').textContent=steps[idx-1]?steps[idx-1].msg:'';
+}
+
+let logLines=[];
+function log(msg,cls='') {
+  logLines.push({msg,cls});
+  if(logLines.length>80) logLines.shift();
+  const lc=document.getElementById('log-container');
+  lc.innerHTML=logLines.slice(-18).reverse().map(l=>`<div class="log-line ${l.cls}">> ${l.msg}</div>`).join('');
+}
+function clearLog() { logLines=[]; document.getElementById('log-container').innerHTML=''; }
+function setCorner(id,txt) { const el=document.getElementById('corner-'+id); if(el) el.textContent=txt; }
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('resize',()=>{
+  if(currentAlgo && document.getElementById('app-section').style.display !== 'none') {
+    resizeCanvas();
+    if(stepIdx>0) renderFrame(stepIdx-1); else renderFrame(-1);
+  }
+});
+buildSidebar();
+document.getElementById('speed-slider').addEventListener('input',()=>{ if(isPlaying){ clearInterval(playInterval); runPlay(); }});
+</script>
+</body>
+</html>
